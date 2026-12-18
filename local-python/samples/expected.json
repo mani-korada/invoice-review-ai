@@ -1,0 +1,68 @@
+{
+  "matched.pdf": {
+    "invoice_number": "AX-184",
+    "vendor": "Acme Office Supply",
+    "invoice_date": "2026-12-02",
+    "gstin": "36ABCDE1234F1Z5",
+    "po_number": "PO-1042",
+    "quantity": "10",
+    "subtotal": "10000.00",
+    "tax": "1800.00",
+    "total": "11800.00"
+  },
+  "scan-image-only.pdf": {
+    "invoice_number": "DS-220",
+    "vendor": "Deccan Office Supplies",
+    "invoice_date": "2026-12-03",
+    "gstin": "36PQRSX5678L1Z2",
+    "po_number": "PO-2098",
+    "quantity": "25",
+    "subtotal": "12500.00",
+    "tax": "2250.00",
+    "total": "14750.00"
+  },
+  "scan.png": {
+    "invoice_number": "DS-220",
+    "vendor": "Deccan Office Supplies",
+    "invoice_date": "2026-12-03",
+    "gstin": "36PQRSX5678L1Z2",
+    "po_number": "PO-2098",
+    "quantity": "25",
+    "subtotal": "12500.00",
+    "tax": "2250.00",
+    "total": "14750.00"
+  },
+  "receipt-gap.pdf": {
+    "invoice_number": "RL-958",
+    "vendor": "Riverline Logistics",
+    "invoice_date": "2026-12-04",
+    "gstin": "36RIVER9012A1Z7",
+    "po_number": "PO-3071",
+    "quantity": "24",
+    "subtotal": "2400.00",
+    "tax": "432.00",
+    "total": "2832.00"
+  },
+  "bad-total.pdf": {
+    "invoice_number": "DS-221",
+    "vendor": "Deccan Office Supplies",
+    "invoice_date": "2026-12-05",
+    "gstin": "36PQRSX5678L1Z2",
+    "po_number": "PO-2098",
+    "quantity": "25",
+    "subtotal": "12500.00",
+    "tax": "2250.00",
+    "total": "14500.00"
+  },
+  "reused-number.pdf": {
+    "invoice_number": "AX-184",
+    "vendor": "Acme Office Supply",
+    "invoice_date": "2026-12-02",
+    "gstin": "36ABCDE1234F1Z5",
+    "po_number": "PO-1042",
+    "quantity": "10",
+    "subtotal": "10000.00",
+    "tax": "1800.00",
+    "total": "11800.00"
+  }
+}

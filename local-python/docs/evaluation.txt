@@ -1,0 +1,8 @@
+matched.pdf            PDF text 9/9
+scan-image-only.pdf    OCR      9/9
+scan.png               OCR      9/9
+receipt-gap.pdf        PDF text 9/9
+bad-total.pdf          PDF text 9/9
+reused-number.pdf      PDF text 9/9
+Field exact match: 54/54 (100.0%); missing: 0
+Synthetic fixture check, not an estimate of accuracy on real invoices.

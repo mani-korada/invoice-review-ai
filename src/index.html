@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Browser-based invoice OCR and SAP FI/MM-style invoice verification demo."><title>Invoice Review AI</title><link rel="stylesheet" href="/app.css"><script type="module" src="/app.mjs"></script></head>
+<body><header class="nav"><div class="wrap bar"><a class="brand" href="/"><span class="mark" aria-hidden="true">IR</span> Invoice Review <b>AI</b></a><span class="badge">Portfolio demo · SAP FI/MM inspired</span></div></header>
+<main class="wrap" id="app">
+<section class="hero"><div class="eyebrow">ACCOUNTS PAYABLE / REVIEW WORKSPACE</div><h1>Invoice review queue</h1><p>Read an invoice, compare it to purchasing records, and resolve exceptions before approval.</p></section>
+<p class="notice ok" id="progress" role="status" hidden></p>
+<div class="stats" id="stats"></div>
+<div class="grid">
+<section class="card"><h2>Upload an invoice</h2><p>PDF, PNG or JPEG up to 10 MB and 8 PDF pages. OCR runs in your browser, not on a server. The review queue clears when you reload.</p>
+<form id="upload"><label for="invoice">Choose a file</label><input id="invoice" name="invoice" type="file" accept=".pdf,.png,.jpg,.jpeg" required><button>Extract and review</button></form></section>
+<section class="card"><h2>Try the demo</h2><p>Start with the matched PDF, then see a case where the billed quantity exceeds the goods receipt.</p><div class="samples" id="samples"></div></section></div>
+<section class="card"><h2>Review history</h2><div id="history"></div></section>
+<details class="card"><summary>Simulated purchase orders and goods receipts</summary><div id="register"></div></details>
+<section id="review" hidden aria-label="Invoice review"></section>
+</main><footer class="wrap">Synthetic purchase orders. No invoice data is posted to SAP.</footer></body></html>

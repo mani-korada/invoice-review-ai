@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div class="eyebrow">ACCOUNTS PAYABLE / REVIEW WORKSPACE</div><h1>Invoice review queue</h1><p>Extract invoice fields, compare against purchasing records, and resolve exceptions before approval.</p></section>
+<div class="stats"><div><span>Total ingested</span><strong>{{rows|length}}</strong></div><div><span>Pending review</span><strong>{{pending}}</strong></div><div><span>Approved</span><strong>{{approved}}</strong></div></div>
+<div class="grid">
+<section class="card"><h2>Upload an invoice</h2><p>PDF, PNG or JPEG. Maximum request size 10 MB; up to 8 PDF pages. Documents are processed locally. Extracted values and evidence snippets are saved to the local database, not the original file.</p>
+<form action="{{url_for('upload')}}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="csrf" value="{{session.csrf}}"><label for="invoice">Choose a file</label><input id="invoice" name="invoice" type="file" accept=".pdf,.png,.jpg,.jpeg" required><button>Extract and review</button></form></section>
+<section class="card"><h2>Try the demo</h2><p>Run the same extraction pipeline on synthetic invoices. Start with the matched PDF, then try the goods receipt exception.</p><div class="samples">{% for file,label in samples.items() %}<form method="post" action="{{url_for('sample', name=file)}}"><input type="hidden" name="csrf" value="{{session.csrf}}"><button class="secondary">{{label}}</button></form>{% endfor %}</div></section>
+</div>
+<section class="card"><h2>Review history</h2>
+{% if rows %}<div class="table"><table><thead><tr><th scope="col">Document</th><th scope="col">Vendor</th><th scope="col">Invoice</th><th scope="col">Amount (INR)</th><th scope="col">Status</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="{{url_for('detail',ident=r.id)}}">#{{r.id}} · {{r.filename}}</a></td><td>{{r.data.vendor or 'Not extracted'}}</td><td>{{r.data.invoice_number or '—'}}</td><td>{{r.data.total or '—'}}</td><td><span class="badge">{{r.status}}</span></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p>No invoices yet. Try the matched PDF to see a complete review.</p>{% endif %}
+</section>
+<details class="card"><summary>Simulated PO and goods receipt register</summary><div class="table"><table><thead><tr><th>Purchase order</th><th>Vendor</th><th>Ordered</th><th>Received</th><th>Unit price (INR)</th><th>Receipt</th></tr></thead><tbody>
+{% for number,p in po_register.items() %}<tr><td>{{number}}</td><td>{{p.vendor}}</td><td>{{p.ordered}}</td><td>{{p.received}}</td><td>{{p.unit_price}}</td><td>{{p.receipt}}</td></tr>{% endfor %}</tbody></table></div></details>
+{% endblock %}

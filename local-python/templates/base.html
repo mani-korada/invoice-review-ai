@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}Invoice Review AI{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='app.css') }}"></head>
+<body><header class="nav"><div class="wrap bar"><a class="brand" href="{{ url_for('index') }}"><span class="mark" aria-hidden="true">IR</span> Invoice Review <b>AI</b></a><span class="badge">Local demo · SAP FI/MM inspired</span></div></header>
+<main class="wrap">
+{% for category, message in get_flashed_messages(with_categories=true) %}<p class="notice {{ category }}" role="status">{{ message }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main><footer class="wrap">Synthetic records for demonstration. No data is posted to SAP.</footer></body></html>
